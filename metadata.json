@@ -1,6 +1,50 @@
 {
-  "name": "",
-  "description": "",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "aihm_version": "0.1.dev1+g9b426b594",
+  "model_id": "mediapipe_selfie",
+  "model_name": "MediaPipe-Selfie-Segmentation",
+  "runtime": "RUNTIME_TFLITE",
+  "precision": "PRECISION_W8A8",
+  "tool_versions": {
+    "qairt": "2.51.0.260929181845",
+    "litert": "1.4.2"
+  },
+  "model_files": [
+    {
+      "filename": "mediapipe_selfie.tflite",
+      "inputs": [
+        {
+          "name": "image",
+          "shape": [
+            1,
+            256,
+            256,
+            3
+          ],
+          "dtype": "DTYPE_UINT8",
+          "quantization_parameters": {
+            "scale": 0.003921568859368563
+          },
+          "io_type": "IO_TYPE_TENSOR"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mask",
+          "shape": [
+            1,
+            256,
+            256,
+            1
+          ],
+          "dtype": "DTYPE_UINT8",
+          "quantization_parameters": {
+            "scale": 0.00390625
+          },
+          "description": "Binary segmentation mask",
+          "io_type": "IO_TYPE_TENSOR"
+        }
+      ]
+    }
+  ],
+  "use_case": "MODEL_USE_CASE_SEMANTIC_SEGMENTATION"
 }
